@@ -1,20 +1,72 @@
 {
   "name": "openloops-colombia",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "version": "0.1.0",
+  "description": "Colombian business tools and a guardrail for openloops agents: NIT check digit (DIAN), public holidays with the Ley Emiliani, business days and a mobile number guard",
+  "author": {
+    "name": "Daiver Marmolejo Correa",
+    "url": "https://github.com/daivermco-code"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/daivermco-code/openloops-colombia#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/daivermco-code/openloops-colombia.git"
+  },
+  "bugs": {
+    "url": "https://github.com/daivermco-code/openloops-colombia/issues"
+  },
   "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.check.json",
+    "test": "vitest run",
+    "eval": "tsx evals/run.ts",
+    "example": "tsx examples/chat.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "openloops": "^0.27.0"
+  },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "nanosaas": "^0.15.0",
     "openloops": "^0.27.0",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
-  }
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "openloops",
+    "ai-agents",
+    "agent-tools",
+    "guardrails",
+    "colombia",
+    "dian",
+    "nit",
+    "festivos",
+    "holidays",
+    "business-days",
+    "dias-habiles",
+    "typescript"
+  ]
 }
