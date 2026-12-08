@@ -1,0 +1,45 @@
+name: Evals
+
+# Runs the evals against a real openloops Agent, with MongoDB as a service and
+# the model of ANTHROPIC_API_KEY. Started by hand because every run costs a few
+# cents of model calls. The report is uploaded as an artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: Runs per case (1 to 10)
+        default: "3"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
+    env:
+      OPENLOOPS_DB_URI: mongodb://localhost:27017/
+      OPENLOOPS_DB_NAME: openloops_colombia
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      EVAL_MODEL: ${{ vars.EVAL_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run eval -- "$RUNS"
+        env:
+          RUNS: ${{ inputs.runs }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: evals/results/

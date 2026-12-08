@@ -1,6 +1,26 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { configure } from "nanosaas/common";
+import { Actor, configure } from "nanosaas/common";
+import { Scope } from "nanosaas/db";
+import { syncExternalUser } from "nanosaas/users";
+
+/**
+ * The user the demo talks as. openloops loads the profile of the actor on every
+ * run, so the user must exist: this creates it the first time and reuses it.
+ */
+export async function demoActor(): Promise<Actor> {
+  const { user } = await syncExternalUser({
+    externalId: "openloops-colombia-demo",
+    payload: { firstName: "Demo" },
+    // The demo user has no real email: nanosaas gives it a placeholder.
+    placeholderDomain: "example.invalid",
+    // Provisioning from the backend, not a request of a signed-in person.
+    scope: Scope.system("demo user of the openloops-colombia example"),
+  });
+  const actor = Actor.fromClaims({ userId: String(user._id) });
+  if (!actor) throw new Error("Could not build the actor of the demo user");
+  return actor;
+}
 
 /**
  * Loads `.env` (openloops never does it for you) and configures nanosaas with

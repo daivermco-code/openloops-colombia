@@ -1,6 +1,5 @@
-import { Actor } from "nanosaas/common";
 import { buildAgent } from "./agent";
-import { loadEnv } from "./env";
+import { demoActor, loadEnv } from "./env";
 
 /**
  * Asks the agent one question and prints its answer.
@@ -13,14 +12,13 @@ async function main(): Promise<void> {
   if (!message)
     throw new Error("Write the question after the command, between quotes.");
 
-  const actor = Actor.fromClaims({ userId: "6750a1b2c3d4e5f601234567" });
-  if (!actor) throw new Error("Could not build the actor");
+  const actor = await demoActor();
 
   const result = await buildAgent().run({
     input: { message },
     options: {
       modelProvider: "anthropic",
-      modelName: process.env.EVAL_MODEL ?? "claude-haiku-5-5",
+      modelName: process.env.EVAL_MODEL || "claude-haiku-5-5",
     },
     actor,
   });

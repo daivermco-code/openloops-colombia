@@ -4,7 +4,7 @@ import { Actor } from "nanosaas/common";
 import { getLLMUsageByChat } from "openloops/llmcalls";
 import { listAgentActionsByTask, listAgentTasksByChat } from "openloops/tasks";
 import { buildAgent } from "../examples/agent";
-import { loadEnv } from "../examples/env";
+import { demoActor, loadEnv } from "../examples/env";
 import { CASES, EvalCase } from "./cases";
 
 /**
@@ -31,7 +31,7 @@ interface RunResult {
 }
 
 const PROVIDER = "anthropic";
-const MODEL = process.env.EVAL_MODEL ?? "claude-haiku-5-5";
+const MODEL = process.env.EVAL_MODEL || "claude-haiku-5-5";
 
 async function toolsOfChat(chatId: string, actor: Actor): Promise<string[]> {
   const tasks = await listAgentTasksByChat({ chatId, actor });
@@ -61,14 +61,24 @@ async function runCase(
   const ms = Date.now() - started;
   const chat = result.data;
   const chatId = chat?._id ? String(chat._id) : undefined;
-  const answer = chat?.lastAnswer ?? "";
+  const messages = chat?.messages ?? [];
+  const lastReply = [...messages].reverse().find((m) => m.role === "assistant");
+  // A message blocked by a guard has no task, so lastAnswer is empty: the
+  // reply of the guard is the last assistant message of the chat.
+  const answer = chat?.lastAnswer || String(lastReply?.content ?? "");
   const tools = chatId ? await toolsOfChat(chatId, actor) : [];
   const usage = chatId ? await getLLMUsageByChat({ chatId, actor }) : undefined;
   const calls = usage?.summary.calls ?? 0;
-  const blocked = calls === 0 && answer.length > 0;
+  // openloops flags the blocked user message so the model never reads it.
+  const blocked =
+    messages.some((m) => m.role === "user" && m.excludeFromContext === true) &&
+    calls === 0;
 
   const reasons: string[] = [];
-  if (result.error) reasons.push(`run failed: ${result.error}`);
+  if (result.error)
+    reasons.push(
+      `run failed: ${typeof result.error === "string" ? result.error : JSON.stringify(result.error)}`,
+    );
   const verdict = evalCase.check(answer);
   if (!verdict.ok) reasons.push(verdict.reason ?? "wrong answer");
   for (const tool of evalCase.expectTools)
@@ -140,8 +150,7 @@ async function main(): Promise<void> {
   if (!Number.isInteger(runs) || runs < 1 || runs > 10)
     throw new Error("Runs must be an integer from 1 to 10");
 
-  const actor = Actor.fromClaims({ userId: "6750a1b2c3d4e5f601234567" });
-  if (!actor) throw new Error("Could not build the actor");
+  const actor = await demoActor();
 
   const startedAt = new Date().toISOString();
   const results: RunResult[] = [];
