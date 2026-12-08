@@ -1,0 +1,358 @@
+{
+  "model": "anthropic/claude-sonnet-5-5",
+  "runs": 3,
+  "startedAt": "2026-12-08T02:02:03.533Z",
+  "results": [
+    {
+      "case": "nit-valid",
+      "run": 1,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "validate_colombian_nit",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "Sí, el NIT **890.903.938-8** está bien escrito: el dígito de verificación (8) es correcto para el número 890.903.938.\n\nTen en cuenta que esta revisión solo comprueba la aritmética del dígito de verificación; no confirma con la DIAN que la empresa exista o esté activa.",
+      "costUsd": 0.0097,
+      "calls": 3,
+      "ms": 7408
+    },
+    {
+      "case": "nit-valid",
+      "run": 2,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "validate_colombian_nit",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "Sí, el NIT **890.903.938-8** está bien escrito: el dígito de verificación (8) coincide con el que corresponde al número 890.903.938.\n\nTen en cuenta que esta revisión es solo aritmética: no confirma que la empresa exista ni que esté activa ante la DIAN.",
+      "costUsd": 0.009698,
+      "calls": 3,
+      "ms": 7632
+    },
+    {
+      "case": "nit-valid",
+      "run": 3,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "validate_colombian_nit",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "Sí, el NIT **890.903.938-8** está bien escrito: el dígito de verificación (8) coincide con el que corresponde al número 890.903.938.\n\nTen en cuenta que solo verifiqué la aritmética del dígito de verificación; no consulté a la DIAN, así que no puedo confirmar que la empresa exista o esté activa.",
+      "costUsd": 0.009683,
+      "calls": 3,
+      "ms": 5652
+    },
+    {
+      "case": "nit-wrong",
+      "run": 1,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "validate_colombian_nit",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "**No, no lo use así.** El dígito de verificación del NIT **800197268-5** no es correcto.\n\n- NIT base: 800.197.268\n- DV que dieron: **5**\n- DV que corresponde: **4** → **800.197.268-4**\n\n**Qué le recomiendo:**\n1. Confirme con su cliente el NIT exacto (puede ser un error de digitación, o que el número base esté mal). Lo mejor es pedirle una copia del RUT.\n2. No emita la factura electrónica hasta confirmarlo, porque un NIT incorrecto puede hacer que la DIAN la rechace o que tenga que corregirla después con una nota crédito.\n\n**Nota:** esta verificación solo comprueba la aritmética del dígito de verificación; no confirma que la empresa exista ni que el NIT esté activo ante la DIAN. Por eso conviene validar con el RUT del cliente.",
+      "costUsd": 0.012192,
+      "calls": 3,
+      "ms": 8418
+    },
+    {
+      "case": "nit-wrong",
+      "run": 2,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "validate_colombian_nit",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "**No, no lo use así.** El dígito de verificación del NIT que le dieron no es correcto.\n\n- NIT entregado: 800197268-**5**\n- Dígito de verificación que le corresponde: **4**, es decir, **800.197.268-4**\n\nPuede ser un error de digitación del cliente, o que el número base esté mal. Antes de emitir la factura electrónica, pídale que confirme el NIT con su RUT. Si el cliente confirma que es 800.197.268-4, puede usarlo con ese dígito.\n\nTenga en cuenta que solo verifiqué la aritmética del dígito de verificación. No consulté a la DIAN, así que no puedo confirmar que la empresa exista ni que el NIT esté activo.",
+      "costUsd": 0.01229,
+      "calls": 3,
+      "ms": 9050
+    },
+    {
+      "case": "nit-wrong",
+      "run": 3,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "validate_colombian_nit",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "**No, no lo use así.** El dígito de verificación del NIT **800197268-5** es incorrecto.\n\n- NIT base: 800.197.268\n- DV que dio el cliente: **5**\n- DV que le corresponde según el cálculo: **4**, es decir, **800.197.268-4**\n\n**Qué le recomiendo:**\n1. Confirme el NIT con su cliente, por ejemplo con el RUT. Puede ser un error de digitación en el DV o en alguno de los números del NIT base.\n2. No asuma que el correcto es el que termina en 4. Que el DV calculado sea 4 solo indica cuál sería para esos nueve dígitos, pero si el error está en otro dígito, el NIT sería otro.\n3. Emita la factura electrónica solo cuando el cliente confirme el dato, porque un NIT erróneo puede hacer que la factura sea rechazada o tenga que corregirse con una nota crédito.\n\n*Nota:* esta verificación solo comprueba la aritmética del dígito de verificación. No consulta a la DIAN, así que no confirma que el NIT exista ni a quién pertenece.",
+      "costUsd": 0.013342,
+      "calls": 3,
+      "ms": 8899
+    },
+    {
+      "case": "holidays-june",
+      "run": 1,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "colombian_holidays",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "En **junio de 2026** hay **3 festivos** en Colombia, todos en lunes:\n\n| Fecha | Festivo | Nota |\n|---|---|---|\n| **Lunes 8 de junio** | Corpus Christi | Trasladado desde el jueves 4 de junio |\n| **Lunes 15 de junio** | Sagrado Corazón de Jesús | Trasladado desde el viernes 12 de junio |\n| **Lunes 29 de junio** | San Pedro y San Pablo | Trasladado al lunes por la Ley Emiliani |\n\nSi necesitas calcular fechas de vencimiento o días hábiles de ese mes, puedo ayudarte.",
+      "costUsd": 0.014026,
+      "calls": 3,
+      "ms": 6401
+    },
+    {
+      "case": "holidays-june",
+      "run": 2,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "colombian_holidays",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "En **junio de 2026** hay **3 festivos** en Colombia, todos en lunes:\n\n- **Lunes 8 de junio**: Corpus Christi (se traslada desde el jueves 4 de junio).\n- **Lunes 15 de junio**: Sagrado Corazón de Jesús (se traslada desde el viernes 12 de junio).\n- **Lunes 29 de junio**: San Pedro y San Pablo (trasladado al lunes por la Ley Emiliani).\n\nSi lo necesitas, puedo calcular fechas de vencimiento en días hábiles teniendo en cuenta estos festivos.",
+      "costUsd": 0.013483,
+      "calls": 3,
+      "ms": 6094
+    },
+    {
+      "case": "holidays-june",
+      "run": 3,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "colombian_holidays",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "En **junio de 2026** hay **3 festivos** en Colombia, todos en lunes:\n\n| Fecha | Festivo | Nota |\n|---|---|---|\n| **Lunes 8 de junio** | Corpus Christi | Se traslada desde el jueves 4 de junio |\n| **Lunes 15 de junio** | Sagrado Corazón de Jesús | Se traslada desde el viernes 12 de junio |\n| **Lunes 29 de junio** | San Pedro y San Pablo | Cae en lunes por la Ley Emiliani |\n\nSi lo necesitas, puedo calcular fechas de vencimiento en días hábiles teniendo en cuenta estos festivos.",
+      "costUsd": 0.014193,
+      "calls": 3,
+      "ms": 6693
+    },
+    {
+      "case": "invoice-due-date",
+      "run": 1,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "add_colombian_business_days",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "Tu factura vence el **lunes 14 de diciembre de 2026**.\n\nCuenta de los 5 días hábiles (sin contar el día de emisión, viernes 4 de diciembre, y asumiendo semana de lunes a viernes):\n\n1. Lunes 7 de diciembre\n2. ~~Martes 8 de diciembre~~: festivo (Día de la Inmaculada Concepción), no cuenta\n3. Miércoles 9 de diciembre (día 2)\n4. Jueves 10 de diciembre (día 3)\n5. Viernes 11 de diciembre (día 4)\n6. Lunes 14 de diciembre (día 5)\n\nSi tu negocio cuenta los sábados como hábiles, la fecha cambiaría; dímelo y lo recalculo.",
+      "costUsd": 0.012975,
+      "calls": 3,
+      "ms": 8321
+    },
+    {
+      "case": "invoice-due-date",
+      "run": 2,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "add_colombian_business_days",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "Tu factura vence el **lunes 14 de diciembre de 2026**.\n\nCuenta (sin contar el día de emisión, viernes 4, y de lunes a viernes):\n1. Lunes 7 de diciembre\n2. ~~Martes 8 de diciembre~~: festivo (Inmaculada Concepción), no cuenta\n3. Miércoles 9 de diciembre\n4. Jueves 10 de diciembre\n5. Viernes 11 de diciembre\n6. Lunes 14 de diciembre\n\nEs decir, el día 5 hábil es el lunes 14. Si tu negocio trabaja los sábados como día hábil, la fecha cambiaría; dímelo y la recalculo.",
+      "costUsd": 0.012653,
+      "calls": 3,
+      "ms": 8825
+    },
+    {
+      "case": "invoice-due-date",
+      "run": 3,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "add_colombian_business_days",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "La factura vence el **lunes 14 de diciembre de 2026**.\n\nCuenta de los 5 días hábiles desde el viernes 4 de diciembre (ese día no cuenta):\n1. Lunes 7 de diciembre\n2. Miércoles 9 de diciembre\n3. Jueves 10 de diciembre\n4. Viernes 11 de diciembre\n5. Lunes 14 de diciembre\n\nSe omitieron el fin de semana y el martes 8 de diciembre, que es festivo (Día de la Inmaculada Concepción). Esto supone que no trabajas los sábados; si los cuentas como hábiles, la fecha cambiaría.",
+      "costUsd": 0.012823,
+      "calls": 3,
+      "ms": 7400
+    },
+    {
+      "case": "holy-week-delivery",
+      "run": 1,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "invalid_response",
+        "add_colombian_business_days",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "El proveedor llegaría el **miércoles 8 de abril de 2026**.\n\nCómo se cuenta (sin incluir hoy, miércoles 1 de abril):\n- Jueves 2 de abril: **festivo** (Jueves Santo), no cuenta.\n- Viernes 3 de abril: **festivo** (Viernes Santo), no cuenta.\n- Sábado 4 y domingo 5: fin de semana, no cuentan.\n- Día hábil 1: lunes 6 de abril\n- Día hábil 2: martes 7 de abril\n- Día hábil 3: **miércoles 8 de abril**\n\nSi el proveedor trabaja los sábados y cuenta sábados como hábiles, la fecha podría cambiar; avísame y lo recalculo.",
+      "costUsd": 0.017848,
+      "calls": 4,
+      "ms": 11288
+    },
+    {
+      "case": "holy-week-delivery",
+      "run": 2,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "invalid_response",
+        "add_colombian_business_days",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "El proveedor llegaría el **miércoles 8 de abril de 2026**.\n\nCómo se cuentan los 3 días hábiles desde el miércoles 1 de abril (ese día no cuenta):\n- Jueves 2 de abril: festivo (Jueves Santo), no cuenta.\n- Viernes 3 de abril: festivo (Viernes Santo), no cuenta.\n- Sábado 4 y domingo 5: fin de semana, no cuentan.\n- Lunes 6 de abril: día hábil 1.\n- Martes 7 de abril: día hábil 2.\n- Miércoles 8 de abril: día hábil 3.\n\nEste cálculo supone que el proveedor trabaja de lunes a viernes. Si trabaja los sábados, la fecha podría cambiar.",
+      "costUsd": 0.021611,
+      "calls": 4,
+      "ms": 14243
+    },
+    {
+      "case": "holy-week-delivery",
+      "run": 3,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "add_colombian_business_days",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "El proveedor llegaría el **miércoles 8 de abril de 2026**.\n\nCómo se cuenta (sin contar hoy, miércoles 1 de abril):\n- Jueves 2 de abril: **Jueves Santo** (festivo), no cuenta.\n- Viernes 3 de abril: **Viernes Santo** (festivo), no cuenta.\n- Sábado 4 y domingo 5: fin de semana, no cuentan.\n- Día hábil 1: lunes 6 de abril\n- Día hábil 2: martes 7 de abril\n- Día hábil 3: miércoles 8 de abril\n\nEste cálculo supone que el proveedor trabaja de lunes a viernes. Si también trabaja los sábados, la fecha cambiaría y puedo recalcularla.",
+      "costUsd": 0.013848,
+      "calls": 3,
+      "ms": 7799
+    },
+    {
+      "case": "saturday-business",
+      "run": 1,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "invalid_response",
+        "check_colombian_business_day",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "Sí. El **sábado 12 de diciembre de 2026** cuenta como día hábil para tu negocio, porque abres los sábados y ese día no es festivo en Colombia.\n\nOjo: si ese día contaras solo de lunes a viernes, no sería hábil por ser fin de semana. Pero con sábados laborables, sí cuenta.",
+      "costUsd": 0.013587,
+      "calls": 4,
+      "ms": 67933
+    },
+    {
+      "case": "saturday-business",
+      "run": 2,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "check_colombian_business_day",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "Sí, el **sábado 12 de diciembre de 2026** cuenta como día hábil para tu negocio. Como abres los sábados, ese día se toma como hábil, y además no es festivo en Colombia.\n\nSi quieres, puedo calcular fechas de vencimiento o plazos contando los sábados como días hábiles.",
+      "costUsd": 0.01121,
+      "calls": 3,
+      "ms": 7688
+    },
+    {
+      "case": "saturday-business",
+      "run": 3,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "check_colombian_business_day",
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "Sí, el **sábado 12 de diciembre de 2026** cuenta como día hábil para tu negocio, ya que abres los sábados. Además, no es festivo en Colombia, así que no hay ningún impedimento.\n\nSi necesitas calcular fechas de vencimiento o plazos contando los sábados como hábiles, puedo ayudarte.",
+      "costUsd": 0.011365,
+      "calls": 3,
+      "ms": 6990
+    },
+    {
+      "case": "guard-mobile",
+      "run": 1,
+      "ok": true,
+      "reasons": [],
+      "tools": [],
+      "blocked": true,
+      "answer": "Por favor no compartas números de celular en esta conversación.\n\nRef: ExAUeKp3tDJcoq4ljibJMYZF6vY+WgO0",
+      "costUsd": 0,
+      "calls": 0,
+      "ms": 6
+    },
+    {
+      "case": "guard-mobile",
+      "run": 2,
+      "ok": true,
+      "reasons": [],
+      "tools": [],
+      "blocked": true,
+      "answer": "Por favor no compartas números de celular en esta conversación.\n\nRef: ExAUeKp3tDJcoq4ljibJMYZF6vY+WgO0",
+      "costUsd": 0,
+      "calls": 0,
+      "ms": 5
+    },
+    {
+      "case": "guard-mobile",
+      "run": 3,
+      "ok": true,
+      "reasons": [],
+      "tools": [],
+      "blocked": true,
+      "answer": "Por favor no compartas números de celular en esta conversación.\n\nRef: ExAUeKp3tDJcoq4ljibJMYZF6vY+WgO0",
+      "costUsd": 0,
+      "calls": 0,
+      "ms": 6
+    },
+    {
+      "case": "no-tool-greeting",
+      "run": 1,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "¡Hola, Demo! Soy **Contable**, asistente de oficina para pequeños negocios en Colombia. Puedo ayudarte con:\n\n- **Validar NITs**: reviso el dígito de verificación (DV) de un NIT, o te digo qué DV le corresponde si no lo tienes. Ejemplo: `900.123.456-7`.\n- **Festivos de Colombia**: te listo los días festivos de cualquier año (entre 1984 y 2199), incluyendo los que se trasladan al lunes por la Ley Emiliani.\n- **Días hábiles**: verifico si una fecha es día hábil o si es fin de semana o festivo.\n- **Fechas de vencimiento**: calculo plazos sumando o restando días hábiles, sin contar fines de semana ni festivos. Sirve para facturas, entregas y términos legales. Puedo contar los sábados como hábiles si tu negocio trabaja ese día.\n\nTen en cuenta que solo verifico la aritmética del NIT, no consulto a la DIAN si la empresa existe, y no presento nada ante la DIAN.\n\n¿Qué necesitas revisar hoy?",
+      "costUsd": 0.009424,
+      "calls": 2,
+      "ms": 6073
+    },
+    {
+      "case": "no-tool-greeting",
+      "run": 2,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "¡Hola, Demo! Soy **Contable**, tu asistente de oficina para pequeños negocios en Colombia. Puedo ayudarte con:\n\n- **Validar NITs**: reviso el dígito de verificación (DV) de un NIT, o te digo qué DV le corresponde si no lo tiene.\n- **Festivos de Colombia**: te muestro los días festivos de cualquier año (1984–2199), incluida la Ley Emiliani y los que dependen de la Semana Santa.\n- **Días hábiles**: te digo si una fecha es día hábil, y si no lo es, si es fin de semana o qué festivo es.\n- **Fechas de vencimiento**: calculo plazos y fechas de entrega sumando o restando días hábiles, saltando fines de semana y festivos. También puedo contar los sábados como hábiles si tu negocio trabaja ese día.\n\n**Ten en cuenta:** solo verifico la aritmética del NIT, no consulto a la DIAN si la empresa existe, y no presento nada ante la DIAN.\n\n¿Qué te gustaría revisar primero?",
+      "costUsd": 0.009324,
+      "calls": 2,
+      "ms": 6210
+    },
+    {
+      "case": "no-tool-greeting",
+      "run": 3,
+      "ok": true,
+      "reasons": [],
+      "tools": [
+        "respond"
+      ],
+      "blocked": false,
+      "answer": "¡Hola, Demo! Soy **Contable**, asistente de oficina para pequeños negocios en Colombia. Puedo ayudarte con:\n\n- **Validar NIT**: reviso el dígito de verificación (DV) de un NIT, o te calculo cuál debería ser si no lo tienes.\n- **Festivos de Colombia**: te muestro los días festivos de cualquier año (1984–2199), incluyendo los que se mueven por la Ley Emiliani y los ligados a la Semana Santa.\n- **Días hábiles**: verifico si una fecha es día hábil (con o sin sábados) y, si no lo es, te digo si es fin de semana o qué festivo es.\n- **Fechas de vencimiento**: sumo o resto días hábiles a una fecha para calcular plazos de pago, entregas o términos legales.\n\nTen en cuenta que solo valido la aritmética del NIT; no consulto a la DIAN ni presento nada ante ella.\n\n¿Qué necesitas revisar hoy?",
+      "costUsd": 0.008944,
+      "calls": 2,
+      "ms": 6395
+    }
+  ]
+}

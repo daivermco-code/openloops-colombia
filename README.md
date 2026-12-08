@@ -28,7 +28,10 @@ const result = await agent.run({
     input: { message: 'Emití una factura el viernes 4 de diciembre de 2026 a 5 días hábiles. ¿Qué día vence?' },
     actor,
 })
-// "Vence el lunes 14 de diciembre de 2026: se saltan el fin de semana y el festivo del 8 de diciembre."
+// Real answer of claude-haiku-5-5 in the evals:
+// "La factura vence el lunes 14 de diciembre de 2026. Para contar los 5 días hábiles desde el
+//  viernes 4 de diciembre, se excluyeron los fines de semana y el festivo del martes 8 de
+//  diciembre (Día de la Inmaculada Concepción) ..."
 ```
 
 ## What is inside
@@ -72,7 +75,19 @@ These are the choices that matter when the caller is a model, not a person.
 
 **Evals** (`npm run eval`) run each case through a real `Agent` with `AgiLoop`, MongoDB and Claude. Each case checks three things: the answer, the tools that were called, and whether the guard blocked the message without spending a model call. The cases are what a business owner asks: a NIT with a wrong DV, the holidays of June, an invoice due date across the 8 December holiday, a delivery across Holy Week, a business that opens on Saturday, a message with a phone number, and a greeting that needs no tool.
 
-<!-- EVALS -->
+Results of 8 December 2026, 3 runs per case, run in GitHub Actions ([evals.yml](.github/workflows/evals.yml)) with MongoDB as a service. The full reports, with every answer, are in [evals/results](evals/results):
+
+| Model | Runs passed | Cost of the 24 runs | Model calls per question | Seconds per question |
+| --- | --- | --- | --- | --- |
+| `claude-haiku-5-5` (the default of openloops) | **24 / 24** | $0.021 | 3.0 | 7.8 |
+| `claude-sonnet-5-5` | **24 / 24** | $0.264 | 3.1 | 10.7 |
+
+What the numbers say:
+
+- **Haiku is enough for these tools.** Both models were right in every run, and Sonnet cost about 13 times more. That matches the choice of openloops to default to Haiku, and it is what you want from tools: clear enough that the small model uses them well.
+- **The guard never spent a model call.** The message with a phone number was blocked in all 6 runs before the model saw it.
+- **The harness recovered on its own.** In 1 Haiku run and 3 Sonnet runs the model first returned a response the loop could not parse. openloops recorded it as an `invalid_response` action, the model answered again in the next cycle, and the final answer was right.
+- **The first execution found a bug in my checker, not in the agent.** Both models scored 21/24 because `\b` in JavaScript does not treat `í` as a letter, so the check missed answers that started with «Sí». The answers were right. The checks now use Unicode letter classes, and a test with made-up "no" answers made sure they still fail when they should.
 
 To run them:
 
