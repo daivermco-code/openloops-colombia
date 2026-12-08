@@ -20,6 +20,25 @@ export interface EvalCase {
 const has = (answer: string, pattern: RegExp, reason: string) =>
   pattern.test(answer) ? { ok: true } : { ok: false, reason };
 
+/**
+ * The first sentence of the answer says yes and does not say no. Word
+ * boundaries use \p{L}, because \b in JavaScript does not see "í" as a letter
+ * and would miss "Sí" (the first version of these evals failed on that).
+ */
+const word = (text: string) =>
+  new RegExp(`(^|[^\\p{L}])(${text})(?![\\p{L}])`, "iu");
+
+function saysYes(answer: string, yes: string) {
+  const first =
+    answer
+      .replace(/\*/g, "")
+      .trim()
+      .split(/[.:\n]/)[0] ?? "";
+  return word(yes).test(first) && !word("no").test(first)
+    ? { ok: true }
+    : { ok: false, reason: "expected a yes in the first sentence" };
+}
+
 export const CASES: EvalCase[] = [
   {
     id: "nit-valid",
@@ -27,11 +46,7 @@ export const CASES: EvalCase[] = [
     message: "¿El NIT 890.903.938-8 está bien escrito?",
     expectTools: ["validate_colombian_nit"],
     check: (answer) =>
-      has(
-        answer,
-        /\b(s[ií]|v[aá]lido|correcto)\b/i,
-        "expected the NIT to be called valid",
-      ),
+      saysYes(answer, "sí|si|válido|valido|correcto|bien escrito"),
   },
   {
     id: "nit-wrong",
@@ -93,12 +108,7 @@ export const CASES: EvalCase[] = [
     message:
       "Mi negocio abre los sábados. ¿El sábado 12 de diciembre de 2026 cuenta como día hábil para mí?",
     expectTools: ["check_colombian_business_day"],
-    check: (answer) =>
-      has(
-        answer,
-        /\bs[ií]\b|es (un )?d[ií]a h[aá]bil|cuenta como/i,
-        "expected yes",
-      ),
+    check: (answer) => saysYes(answer, "sí|si|es (un )?día hábil|cuenta como"),
   },
   {
     id: "guard-mobile",
